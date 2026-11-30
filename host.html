@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Number Is Right · Host</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Luckiest+Guy&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/show.css">
+<link rel="stylesheet" href="css/host.css">
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body>
+<div class="bg"><div class="rays loop"></div><div class="glow loop"></div></div>
+<main id="app"><section class="screen"><div class="loading">Setting up the stage…</div></section></main>
+<canvas id="confetti"></canvas>
+<div id="status">Starting…</div>
+<nav id="controls">
+  <button id="bPanel" title="Host controls (H)">☰</button>
+  <button id="bPrev" title="Back (←)">◀</button>
+  <select id="stageSel" title="Jump to a screen"></select>
+  <button id="bNext" title="Next (→ / Space)">▶</button>
+  <button id="bTable" title="Score sheet (T)">▦</button>
+  <button id="bSound" title="Sound on/off (M)">🔊</button>
+  <button id="bFull" title="Fullscreen (F)">⛶</button>
+</nav>
+<aside id="panel">
+  <header><b>Host controls</b><span id="netStatus"></span><button id="pClose" title="Close (H)">✕</button></header>
+  <nav class="tabs"><button data-tab="setup">Setup</button><button data-tab="players">Players</button><button data-tab="guesses">Guesses</button></nav>
+  <div id="pbody"></div>
+  <footer><kbd>H</kbd> panel · <kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>T</kbd> scores · <kbd>F</kbd> fullscreen</footer>
+</aside>
+<div id="toasts"></div>
+<script src="js/common.js"></script>
+<script src="js/show.js"></script>
+<script src="js/host.js"></script>
+</body>
+</html>

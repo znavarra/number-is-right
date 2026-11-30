@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#26107f">
+<title>The Number Is Right</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Luckiest+Guy&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/play.css">
+</head>
+<body>
+<div id="root" class="landing">
+  <div class="join-screen">
+    <div class="logo-s"><span class="y">THE</span> NUMBER <span class="c">IS</span> <span class="p">RIGHT</span></div>
+    <div class="card">
+      <h3>📱 Join a game</h3>
+      <p>Type the code on the TV.</p>
+      <label class="fl">Game code<input id="code" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="ABCDE"></label>
+      <button id="go" class="big">Join</button>
+    </div>
+    <div class="card">
+      <h3>📺 Host a game</h3>
+      <p>Open this on the laptop connected to the TV. You get the game code, the big screen and the host controls.</p>
+      <a id="host" class="big" href="host.html">Host on this device</a>
+    </div>
+    <p class="fine">Guess the number. Closest <b>without going over</b> wins.</p>
+  </div>
+</div>
+<script>
+  const local = /[?&]local=1\b/.test(location.search) ? '&local=1' : '';
+  if (local) document.getElementById('host').href = 'host.html?local=1';
+  const go = () => {
+    const c = document.getElementById('code').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (c) location.href = 'play.html?code=' + c + local;
+  };
+  document.getElementById('go').onclick = go;
+  document.getElementById('code').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+</script>
+</body>
+</html>
