@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140">
+  <defs>
+    <linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#0a2a8f"/></linearGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a0"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#c98a00"/></linearGradient>
+  </defs>
+  <ellipse cx="200" cy="70" rx="194" ry="64" fill="url(#gd)"/>
+  <ellipse cx="200" cy="70" rx="180" ry="52" fill="url(#o)"/>
+  <ellipse cx="200" cy="48" rx="150" ry="20" fill="rgba(255,255,255,.18)"/>
+  <text x="200" y="86" font-family="Luckiest Guy,Arial Black,Impact,sans-serif" font-size="46" fill="#ffd23f" stroke="#1b0a5c" stroke-width="3" paint-order="stroke" text-anchor="middle">SURVEY SAYS!</text>
+</svg>

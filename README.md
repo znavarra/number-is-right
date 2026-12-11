@@ -1,3 +1,11 @@
+# Party games: choose your game
+
+The home page (`index.html`) lets you pick one of three games:
+
+- **The Number Is Right** (`host.html`, `play.html`): people play on their phones. The game code box is on the home page. Details below.
+- **The Price Is Right** (`tpir/`): groups guess item prices. Items, prices, pictures, groups and guesses are all set in **Host controls** (`tpir/control.html`, or ⚙ / **E** in the show). It's saved in the browser on the laptop you set it up on. Use **Export game file** / **Import game file** to move it. Scoring can be **Points** (closest guesses earn points, optional "no going over") or **Mean % error** (lowest average % off wins). Switch on the home page or in the host controls.
+- **Barkada Feud** (`feud/`): Family Feud-style survey game. Here it plays the questions saved in `feud/data.json`, a copy of FamilyFeud.xlsx. To change the questions, edit the workbook and run the Barkada Feud server on the laptop, or regenerate `data.json` from it. Anyone with the link can read `data.json`, so the answers aren't secret.
+
 # The Number Is Right
 
 A barkada party game. Everyone guesses a number about a friend, and the closest guess **without going over** wins. The TV shows the game, and people join on their phones with a game code.

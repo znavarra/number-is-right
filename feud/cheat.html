@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barkada Feud · Host sheet</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --ink: #0b0a3c; --blue: #1B4DDB; --line: #d9dcee; --bg: #fff; --muted: #5b5f80; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 'Segoe UI', system-ui, sans-serif; padding: 24px 16px; }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  .sub { color: var(--muted); margin-bottom: 18px; }
+  .bar { display: flex; gap: 8px; margin-bottom: 18px; }
+  button { font: 600 14px inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: #f3f5ff; cursor: pointer; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; break-inside: avoid; }
+  .card h2 { margin: 0 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--blue); }
+  .q { font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+  ol { margin: 0; padding-left: 24px; columns: 2; column-gap: 32px; }
+  li { padding: 2px 0; }
+  li b { float: right; font-variant-numeric: tabular-nums; }
+  .src { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  @media (max-width: 600px) { ol { columns: 1; } }
+  @media print { .bar { display: none; } body { padding: 0; } .card { border-color: #999; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Host answer sheet</h1>
+  <div class="sub">Keep this away from the players. It refreshes from the workbook when you reload the page.</div>
+  <div class="bar"><button onclick="print()">🖨 Print</button><button onclick="location.reload()">↻ Refresh</button></div>
+  <div id="out">Loading…</div>
+</main>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const card = (title, q, answers, extra = '') => `<div class="card"><h2>${title}</h2><div class="q">${esc(q)}</div>
+  <ol>${answers.map(a => `<li>${esc(a.text)} <b>${a.pts}</b></li>`).join('')}</ol>${extra}</div>`;
+fetch('/api/data').then(r => r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : Promise.reject())
+  .catch(() => fetch('data.json').then(r => r.json())).then(d => {
+  if (!d.ok) { document.getElementById('out').textContent = d.error; return; }
+  let n = 0, html = '';
+  d.rounds.forEach(r => {
+    const name = r.kind === 'practice' ? 'Practice' : r.kind === 'sudden' ? 'Sudden Death (only if tied)' : `Round ${++n}`;
+    html += card(`${name} · ×${r.mult}`, r.question, r.answers, r.bank ? `<div class="src">${esc(r.bank)}${r.note ? ' · ' + esc(r.note) : ''}</div>` : '');
+  });
+  d.fast.questions.forEach((q, i) => { html += card(`Fast Money · Q${i + 1}`, q.question, q.answers); });
+  document.getElementById('out').innerHTML = html || 'No rounds yet.';
+}).catch(() => { document.getElementById('out').textContent = 'Server not running. Start server.py'; });
+</script>
+</body>
+</html>

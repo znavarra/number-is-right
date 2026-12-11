@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barkada Feud</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Luckiest+Guy&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"><div class="rays loop"></div><div class="glow loop"></div></div>
+<main id="app"><section class="screen"><div class="loading">Surveying 100 people…</div></section></main>
+<canvas id="confetti"></canvas>
+<div id="status">Connecting…</div>
+<nav id="controls">
+  <a href="../index.html" title="Choose another game" style="color:#fff;text-decoration:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:17px">⌂</a>
+  <span class="sep"></span>
+  <button id="bPrev" title="Back (←)">◀</button>
+  <select id="stageSel" title="Jump to a screen"></select>
+  <button id="bNext" title="Next (→ / Space)">▶</button>
+  <span class="sep"></span>
+  <button id="bAwardL" title="Give the bank to the LEFT team (Q)">◧</button>
+  <button id="bStrike" title="Strike (X) · Shift+X removes one">✕</button>
+  <button id="bAwardR" title="Give the bank to the RIGHT team (P)">◨</button>
+  <span class="sep"></span>
+  <button id="bTable" title="Scores &amp; game menu (S)">▦</button>
+  <button id="bSheet" title="Printable host answer sheet">📄</button>
+  <button id="bHelp" title="Keyboard shortcuts (?)">?</button>
+  <button id="bSound" title="Sound on/off (M)">🔊</button>
+  <button id="bFull" title="Fullscreen (F)">⛶</button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
